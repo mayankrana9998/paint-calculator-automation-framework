@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paint Calculator</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 800px; margin: 2rem auto; }
+      .room { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+      .error { color: #b00020; }
+      .result { color: #0b6b0b; font-weight: bold; }
+      label { display: block; margin-bottom: 0.5rem; }
+      input { margin-left: 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Paint Calculator</h1>
+    <form action="/calculate" method="post" id="paint-form">
+      <label for="room_count">Number of rooms:
+        <input id="room_count" name="room_count" type="number" min="1" value="1" />
+      </label>
+      <button type="button" id="generate-rooms">Generate room inputs</button>
+
+      <div id="rooms-container"></div>
+      <button type="submit" id="calculate">Calculate</button>
+    </form>
+
+    {% if error %}
+      <p class="error" id="error-message">{{ error }}</p>
+    {% endif %}
+
+    {% if result is not none %}
+      <p class="result" id="result-output">Total paint required: {{ result }} liters</p>
+    {% endif %}
+
+    <script>
+      const roomsContainer = document.getElementById('rooms-container');
+      const roomCountInput = document.getElementById('room_count');
+      const generateRoomsButton = document.getElementById('generate-rooms');
+
+      function createRoomInputs(roomCount) {
+        roomsContainer.innerHTML = '';
+        for (let i = 1; i <= roomCount; i++) {
+          const roomDiv = document.createElement('div');
+          roomDiv.className = 'room';
+          roomDiv.innerHTML = `
+            <h2>Room ${i}</h2>
+            <label for="length_${i}">Length (m):
+              <input id="length_${i}" name="length_${i}" type="number" min="0" step="0.01" required />
+            </label>
+            <label for="width_${i}">Width (m):
+              <input id="width_${i}" name="width_${i}" type="number" min="0" step="0.01" required />
+            </label>
+            <label for="coats_${i}">Coats:
+              <input id="coats_${i}" name="coats_${i}" type="number" min="1" step="1" value="1" required />
+            </label>
+          `;
+          roomsContainer.appendChild(roomDiv);
+        }
+      }
+
+      generateRoomsButton.addEventListener('click', () => {
+        createRoomInputs(Number(roomCountInput.value || 1));
+      });
+
+      createRoomInputs(1);
+    </script>
+  </body>
+</html>
