@@ -17,7 +17,7 @@
     <h1>Paint Calculator</h1>
     <form action="/calculate" method="post" id="paint-form">
       <label for="room_count">Number of rooms:
-        <input id="room_count" name="room_count" type="number" min="1" value="1" />
+        <input id="room_count" name="room_count" type="text" value="1" />
       </label>
       <button type="button" id="generate-rooms">Generate room inputs</button>
 
@@ -27,6 +27,13 @@
 
     {% if error %}
       <p class="error" id="error-message">{{ error }}</p>
+      {% if "room count" in error|lower %}
+        <p class="error">Example: Number of rooms must be a positive whole number (e.g., 1, 2, 3...)</p>
+      {% elif "width" in error|lower %}
+        <p class="error">Example: Width must be a positive number (e.g., 10.5)</p>
+      {% elif "coats" in error|lower %}
+        <p class="error">Example: Coats must be a positive whole number (e.g., 1, 2, 3...)</p>
+      {% endif %}
     {% endif %}
 
     {% if result is not none %}
@@ -46,13 +53,13 @@
           roomDiv.innerHTML = `
             <h2>Room ${i}</h2>
             <label for="length_${i}">Length (m):
-              <input id="length_${i}" name="length_${i}" type="number" min="0" step="0.01" required />
+              <input id="length_${i}" name="length_${i}" type="text" required />
             </label>
             <label for="width_${i}">Width (m):
-              <input id="width_${i}" name="width_${i}" type="number" min="0" step="0.01" required />
+              <input id="width_${i}" name="width_${i}" type="text" required />
             </label>
             <label for="coats_${i}">Coats:
-              <input id="coats_${i}" name="coats_${i}" type="number" min="1" step="1" value="1" required />
+              <input id="coats_${i}" name="coats_${i}" type="text" value="1" required />
             </label>
           `;
           roomsContainer.appendChild(roomDiv);
